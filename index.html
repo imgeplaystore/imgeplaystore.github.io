@@ -1,32 +1,40 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>imge — Uygulama Geliştirme ve YZ Müzik İçerikleri</title>
-  <meta name="description" content="imge tarafından geliştirilen Android mobil oyunlar (Füzyon, Batak İhaleli YZ, Atom Connect) ve yapay zeka destekli özgün müzik içerikleri." />
-
-  <!-- Google Analytics 4 (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0SWYNRZBYD"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İmge Play Store | Bağımsız Mobil Oyunlar ve Müzikler</title>
+  <meta name="description" content="İmge Play Store tarafından geliştirilen Batak, Füzyon, Atom Connect ve Atom Shot Android oyunları ile YouTube Music içerikleri.">
+  
+  <!-- Google Analytics 4 (GA4) Takip Kodu (G-XXXXXXXXXX yerine kendi GA4 Measurement ID'nizi yazın) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-0SWYNRZBYD');
+    gtag('config', 'G-XXXXXXXXXX');
+
+    function trackClick(label) {
+      if (typeof gtag === 'function') {
+        gtag('event', 'store_link_click', {
+          'event_category': 'engagement',
+          'event_label': label
+        });
+      }
+    }
   </script>
 
   <style>
     :root {
-      --bg-primary: #0b1120;
-      --bg-secondary: #131c31;
-      --bg-card: #18233c;
-      --border-color: #263554;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --accent-cyan: #38bdf8;
+      --bg-color: #0b0f19;
+      --card-bg: #131a2c;
+      --card-border: #1f2b47;
+      --accent-cyan: #00e5ff;
       --accent-purple: #a855f7;
-      --accent-emerald: #10b981;
+      --accent-green: #10b981;
       --accent-amber: #f59e0b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
     }
 
     * {
@@ -37,450 +45,379 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
+      background-color: var(--bg-color);
+      color: var(--text-main);
       line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      padding: 0 16px;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
     }
 
-    /* Header & Hero */
     header {
-      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 50%),
-                  radial-gradient(circle at top left, rgba(168, 85, 247, 0.14), transparent 50%),
-                  var(--bg-secondary);
-      border-bottom: 1px solid var(--border-color);
-      padding: 48px 20px 56px;
       text-align: center;
+      padding: 56px 0 36px;
     }
 
-    .brand-badge {
+    .logo-badge {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent-cyan);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 5px 14px;
+      padding: 6px 14px;
       border-radius: 999px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      color: var(--accent-cyan);
       font-size: 0.85rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
     }
 
     header h1 {
-      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-size: 2.3rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-      background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
+      background: linear-gradient(90deg, #00e5ff, #a855f7);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
     }
 
     header p {
+      color: var(--text-muted);
       max-width: 640px;
-      margin: 0 auto 24px;
-      color: var(--text-secondary);
+      margin: 0 auto;
       font-size: 1.05rem;
     }
 
-    .nav-pills {
+    .early-access-banner {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(0, 229, 255, 0.1));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 36px;
       display: flex;
-      justify-content: center;
-      gap: 12px;
       flex-wrap: wrap;
-    }
-
-    .nav-pill {
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      transition: all 0.2s ease;
-    }
-
-    .nav-pill:hover {
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-      transform: translateY(-1px);
-    }
-
-    /* Main Container */
-    main {
-      max-width: 1080px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 44px 20px;
-      flex: 1;
-    }
-
-    .section-header {
-      margin-bottom: 24px;
-    }
-
-    .section-header h2 {
-      font-size: 1.55rem;
-      font-weight: 700;
-      display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .section-header p {
-      color: var(--text-secondary);
-      font-size: 0.96rem;
+    .early-access-text h2 {
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 4px;
     }
 
-    /* Cards Grid */
-    .cards-grid {
+    .early-access-text p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .btn-group {
+      display: inline-block;
+      background: var(--accent-purple);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 10px;
+      transition: transform 0.2s, opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-group:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent-cyan);
+    }
+
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 22px;
-      margin-bottom: 52px;
+      margin-bottom: 48px;
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
       padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s, border-color 0.2s;
     }
 
     .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      transform: translateY(-4px);
+      border-color: rgba(0, 229, 255, 0.45);
     }
 
-    .card-top {
-      margin-bottom: 20px;
-    }
-
-    .status-row {
+    .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .status-badge {
-      font-size: 0.78rem;
+    .card h3 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      white-space: nowrap;
     }
 
     .status-live {
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green);
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
     .status-beta {
       background: rgba(245, 158, 11, 0.15);
       color: var(--accent-amber);
-      border: 1px solid rgba(245, 158, 11, 0.38);
-    }
-
-    .genre-tag {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .card h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: #ffffff;
+      border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
     .card p {
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-size: 0.94rem;
-      margin-bottom: 14px;
+      margin-bottom: 20px;
     }
 
-    /* Early Access Box */
-    .beta-box {
-      background: rgba(11, 17, 32, 0.65);
-      border: 1px dashed rgba(245, 158, 11, 0.45);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: #e2e8f0;
-    }
-
-    .beta-box strong {
-      color: var(--accent-amber);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .group-email {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--accent-cyan);
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-      margin: 4px 0;
-      word-break: break-all;
-    }
-
-    /* Buttons */
-    .btn-group {
+    .card-actions {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: all 0.2s ease;
+    .btn-play {
+      display: block;
       text-align: center;
+      background: linear-gradient(90deg, #0284c7, #00b4d8);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 12px 16px;
+      border-radius: 10px;
+      transition: opacity 0.2s;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #06121e;
-      font-weight: 700;
+    .btn-play:hover {
+      opacity: 0.9;
     }
 
-    .btn-primary:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-beta {
-      background: linear-gradient(135deg, #d97706, #f59e0b);
-      color: #140c02;
-      font-weight: 700;
-    }
-
-    .btn-beta:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-primary);
-      border: 1px solid var(--border-color);
-      font-size: 0.86rem;
+    .btn-sub {
+      display: block;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
       padding: 9px 14px;
+      border-radius: 10px;
+      transition: background 0.2s;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
+    .btn-sub:hover {
+      background: rgba(255, 255, 255, 0.1);
     }
 
-    /* Music Section */
-    .music-banner {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(56, 189, 248, 0.12));
-      border: 1px solid rgba(168, 85, 247, 0.35);
+    .music-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 18px;
-      padding: 28px;
+      padding: 26px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
+      margin-bottom: 48px;
     }
 
-    .music-info {
+    .music-box h3 {
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+    }
+
+    .music-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
       max-width: 620px;
     }
 
-    .music-info h3 {
-      font-size: 1.35rem;
-      margin-bottom: 8px;
-      color: #ffffff;
-    }
-
-    .music-info p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
-
     .btn-music {
-      background: linear-gradient(135deg, #9333ea, #c084fc);
-      color: #ffffff;
+      background: #ef4444;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
       padding: 12px 22px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.95rem;
+      border-radius: 10px;
       white-space: nowrap;
-      transition: transform 0.2s ease, filter 0.2s ease;
+      transition: opacity 0.2s;
     }
 
     .btn-music:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
+      opacity: 0.9;
     }
 
-    /* Footer */
     footer {
-      background: var(--bg-secondary);
-      border-top: 1px solid var(--border-color);
-      padding: 28px 20px;
+      border-top: 1px solid var(--card-border);
+      padding: 28px 0 40px;
       text-align: center;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       font-size: 0.88rem;
     }
 
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .footer-links a {
+    footer a {
       color: var(--accent-cyan);
+      text-decoration: none;
+      margin: 0 10px;
     }
 
-    .footer-links a:hover {
+    footer a:hover {
       text-decoration: underline;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand-badge">imge STUDIO</div>
-    <h1>Uygulama Geliştirme ve YZ Müzik İçerikleri</h1>
-    <p>Google Play Store için geliştirilen özgün Android bulmaca ve kart oyunları ile yapay zeka destekli Türkçe müzik projeleri.</p>
-    <div class="nav-pills">
-      <a href="#oyunlar" class="nav-pill">Mobil Oyunlar</a>
-      <a href="#muzikler" class="nav-pill">imge YZ Müzikleri</a>
-      <a href="privacy.html" class="nav-pill">Gizlilik Politikası</a>
-    </div>
-  </header>
+  <div class="container">
+    <header>
+      <div class="logo-badge">İMGE PLAY STORE</div>
+      <h1>Mobil Oyunlar & Orijinal Müzikler</h1>
+      <p>Android için geliştirilen strateji, fizik bulmaca ve kart oyunlarımızı keşfedin; erken erişim test grubumuza katılarak yeni oyunlarımızı herkesten önce deneyimleyin.</p>
+    </header>
 
-  <main>
-    <!-- Mobil Oyunlar Bölümü -->
-    <section id="oyunlar">
-      <div class="section-header">
-        <h2>Mobil Oyunlarımız</h2>
-        <p>Android cihazlar için tasarlanan oyunlarımızı Google Play Store üzerinden indirebilir veya erken erişim testlerine katılabilirsiniz.</p>
+    <!-- Erken Erişim Test Grubu Yönlendirmesi -->
+    <section class="early-access-banner">
+      <div class="early-access-text">
+        <h2>Erken Erişim Oyunlarını İndirmek İçin</h2>
+        <p><strong>Atom Shot</strong> ve <strong>Atom Connect</strong> kapalı test sürümlerini Google Play'den indirebilmek için önce Google Test Grubumuza katılın.</p>
       </div>
-
-      <div class="cards-grid">
-
-        <!-- 1. Atom Connect (Erken Erişim) -->
-        <article class="card">
-          <div class="card-top">
-            <div class="status-row">
-              <span class="status-badge status-beta">Erken Erişim / Kapalı Test</span>
-              <span class="genre-tag">Bulmaca • Eşleştirme</span>
-            </div>
-            <h3>Atom Connect</h3>
-            <p>Aynı atomları parmağınızla birleştirerek zincirleme kombolar oluşturun, her 3.000 puanda yeni bir elementin kilidini açın ve Anti Madde, Joker Atom ile Karıştır güçlendiricilerini kullanarak en yüksek skora ulaşın.</p>
-            <div class="beta-box">
-              <strong>Kapalı Teste Nasıl Katılınır?</strong>
-              İndirme bağlantısının aktif olması için önce Google Test Grubumuza katılın:
-              <div class="group-email">imge_erken_erisim@googlegroups.com</div>
-            </div>
-          </div>
-          <div class="btn-group">
-            <a href="https://groups.google.com/g/imge_erken_erisim" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              1. Adım: Google Test Grubuna Katıl
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.atomconnectoyunu" target="_blank" rel="noopener noreferrer" class="btn btn-beta">
-              2. Adım: Google Play'den İndir (Erken Erişim)
-            </a>
-          </div>
-        </article>
-
-        <!-- 2. Füzyon -->
-        <article class="card">
-          <div class="card-top">
-            <div class="status-row">
-              <span class="status-badge status-live">Yayında</span>
-              <span class="genre-tag">Fizik • Birleştirme</span>
-            </div>
-            <h3>Füzyon: Atomik Birleştirme &amp; Fizik Bulmacası</h3>
-            <p>2D fizik tabanlı atom birleştirme deneyimi! Elementleri çarpıştırarak daha ağır atomlar sentezleyin, Proton ve Anti Madde güçlendiricileriyle alanı kontrol altında tutun ve nükleer zinciri zirveye taşıyın.</p>
-          </div>
-          <div class="btn-group">
-            <a href="https://play.google.com/store/apps/details?id=com.fuzyonoyunu" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Google Play'den İndir
-            </a>
-          </div>
-        </article>
-
-        <!-- 3. Batak İhaleli YZ -->
-        <article class="card">
-          <div class="card-top">
-            <div class="status-row">
-              <span class="status-badge status-live">Yayında</span>
-              <span class="genre-tag">Kart Oyunu • Strateji</span>
-            </div>
-            <h3>Batak İhaleli YZ</h3>
-            <p>Klasik ihaleli Batak heyecanı akıllı yapay zeka rakiplerle cebinizde! İnternet bağlantısına ihtiyaç duymadan stratejinizi kurun, ihaleyi alın ve kozları doğru oynayarak masanın hakimi olun.</p>
-          </div>
-          <div class="btn-group">
-            <a href="https://play.google.com/store/apps/details?id=com.aistudio.applet.jlexyp" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Google Play'den İndir
-            </a>
-          </div>
-        </article>
-
-      </div>
+      <a href="https://groups.google.com/g/imge_erken_erisim" target="_blank" rel="noopener" class="btn-group" onclick="trackClick('google_group_join')">
+        1. Adım: Test Grubuna Katıl
+      </a>
     </section>
 
-    <!-- Müzik Bölümü -->
-    <section id="muzikler">
-      <div class="section-header">
-        <h2>Yapay Zeka Müzik İçerikleri</h2>
-        <p>Özgün sözler ve modern altyapılarla hazırlanan yapay zeka destekli şarkı koleksiyonumuz.</p>
-      </div>
+    <h2 class="section-title">Android Oyunlarımız</h2>
+    <section class="grid">
 
-      <div class="music-banner">
-        <div class="music-info">
-          <h3>imge YZ müzikleri</h3>
-          <p>Hard rock, pop-rap, trap ve ritmik özgün bestelerden oluşan tüm parçalarımızı YouTube Music çalma listemiz üzerinden kesintisiz dinleyebilirsiniz.</p>
+      <!-- YENİ OYUN: Atom Shot -->
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <h3>Atom Shot: Atomik Birleştirme</h3>
+            <span class="status-pill status-beta">Erken Erişim</span>
+          </div>
+          <p>Dairesel reaktör halkası içine atomları fırlatın, aynı elementleri birleştirerek zincirleme füzyon tepkimeleri oluşturun ve reaktör sınırını aşmadan rekor kırın.</p>
         </div>
-        <a href="https://music.youtube.com/playlist?list=PLRm_dTspqKYQ" target="_blank" rel="noopener noreferrer" class="btn-music">
-          YouTube Music'te Dinle
-        </a>
-      </div>
-    </section>
-  </main>
+        <div class="card-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.atomshotoyunu" target="_blank" rel="noopener" class="btn-play" onclick="trackClick('atom_shot_play_store')">
+            Google Play'de Görüntüle
+          </a>
+          <a href="https://groups.google.com/g/imge_erken_erisim" target="_blank" rel="noopener" class="btn-sub" onclick="trackClick('atom_shot_test_group')">
+            Test Grubu Erişimi (Zorunlu)
+          </a>
+        </div>
+      </article>
 
-  <footer>
-    <div class="footer-links">
-      <a href="https://play.google.com/store/apps/developer?id=imge" target="_blank" rel="noopener noreferrer">Google Play Geliştirici Sayfası</a>
-      <a href="privacy.html">Gizlilik Politikası (Privacy Policy)</a>
-      <a href="app-ads.txt">app-ads.txt</a>
-    </div>
-    <p>&copy; 2026 imge. Tüm hakları saklıdır.</p>
-  </footer>
+      <!-- Atom Connect -->
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <h3>Atom Connect</h3>
+            <span class="status-pill status-beta">Erken Erişim</span>
+          </div>
+          <p>Aynı türdeki atomları dokunmatik zincirlerle birleştirip daha yüksek atom numaralı yeni elementler keşfettiğiniz sürükleyici bulmaca oyunu.</p>
+        </div>
+        <div class="card-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.atomconnectoyunu" target="_blank" rel="noopener" class="btn-play" onclick="trackClick('atom_connect_play_store')">
+            Google Play'de Görüntüle
+          </a>
+          <a href="https://groups.google.com/g/imge_erken_erisim" target="_blank" rel="noopener" class="btn-sub" onclick="trackClick('atom_connect_test_group')">
+            Test Grubu Erişimi (Zorunlu)
+          </a>
+        </div>
+      </article>
+
+      <!-- Füzyon -->
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <h3>Füzyon: Atomik Birleştirme</h3>
+            <span class="status-pill status-live">Yayında</span>
+          </div>
+          <p>Fizik tabanlı çarpışma ve birleştirme mekanikleriyle Hidrojen'den ağır elementlere uzanan keyifli ve stratejik atom bulmacası.</p>
+        </div>
+        <div class="card-actions">
+          <a href="https://play.google.com/store/apps/details?id=com.fuzyonoyunu" target="_blank" rel="noopener" class="btn-play" onclick="trackClick('fuzyon_play_store')">
+            Google Play'den İndir
+          </a>
+        </div>
+      </article>
+
+      <!-- Batak -->
+      <article class="card">
+        <div>
+          <div class="card-header">
+            <h3>Batak</h3>
+            <span class="status-pill status-live">Yayında</span>
+          </div>
+          <p>Klasik İhaleli ve Koz Maça Batak deneyimini akıcı arayüz, akıllı rakipler ve çevrimdışı oynanabilirlikle cebinize taşıyın.</p>
+        </div>
+        <div class="card-actions">
+          <a href="https://play.google.com/apps/testing/com.batakoyunu" target="_blank" rel="noopener" class="btn-play" onclick="trackClick('batak_play_store')">
+            Google Play'den İndir
+          </a>
+        </div>
+      </article>
+
+    </section>
+
+    <h2 class="section-title">Müzik & İçerik</h2>
+    <section class="music-box">
+      <div>
+        <h3>Orijinal Şarkılar — YouTube Music</h3>
+        <p>Rap, rock, pop-rap düet ve oyun havası türlerinde kaleme alınan özgün Türkçe şarkılarımızı YouTube Music üzerinden dinleyebilirsiniz.</p>
+      </div>
+      <a href="https://music.youtube.com" target="_blank" rel="noopener" class="btn-music" onclick="trackClick('youtube_music_link')">
+        YouTube Music'te Dinle
+      </a>
+    </section>
+
+    <footer>
+      <p>© 2026 İmge Play Store — Tüm Hakları Saklıdır.</p>
+      <p style="margin-top: 8px;">
+        <a href="https://imgeplaystore.github.io/privacy.html">Gizlilik Politikası</a>
+        <a href="https://imgeplaystore.github.io/app-ads.txt">app-ads.txt</a>
+        <a href="mailto:imgeplaystore@gmail.com">İletişim</a>
+      </p>
+    </footer>
+  </div>
 
 </body>
 </html>
